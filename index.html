@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11111a">
+    <meta name="description" content="An offline karaoke player for your own songs and synced lyrics.">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Videoke — Offline Karaoke</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Videoke home">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span>VIDEOKE</span>
+      </a>
+      <div class="topbar-actions">
+        <span id="connection-status" class="connection-status">Offline ready</span>
+        <button id="install-button" class="button button-quiet hidden" type="button">Install app</button>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <aside class="library-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h1>Song book</h1>
+          </div>
+          <span id="song-count" class="count-badge">0</span>
+        </div>
+
+        <label class="button button-primary import-button" for="audio-files">
+          <span aria-hidden="true">＋</span> Add songs
+        </label>
+        <input id="audio-files" class="visually-hidden" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple>
+
+        <label class="button button-secondary import-button" for="lyric-files">
+          <span aria-hidden="true">＋</span> Add synced lyrics (.lrc)
+        </label>
+        <input id="lyric-files" class="visually-hidden" type="file" accept=".lrc,text/plain" multiple>
+        <p class="import-hint">An original demo song is included. Add your audio and matching .lrc files to grow your song book.</p>
+
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Find a song" autocomplete="off">
+        </label>
+        <div id="library-list" class="library-list" aria-live="polite"></div>
+        <p id="empty-library" class="empty-library">Your song book is empty.<br>Add local songs to get started.</p>
+      </aside>
+
+      <section class="player-panel" aria-label="Karaoke player">
+        <div id="stage" class="stage">
+          <div class="stage-topline">
+            <div class="now-playing">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="now-playing-label">READY TO SING</span>
+            </div>
+            <button id="fullscreen-button" class="icon-button" type="button" aria-label="Enter full screen" title="Full screen (F)">⛶</button>
+          </div>
+          <div class="lyrics-display" aria-live="polite" aria-atomic="true">
+            <p id="previous-line" class="lyric-line lyric-previous"></p>
+            <p id="current-line" class="lyric-line lyric-current">Pick a song and let’s sing</p>
+            <p id="next-line" class="lyric-line lyric-next">Your synced lyrics will appear here</p>
+          </div>
+          <p id="stage-hint" class="stage-hint">Add a song and its .lrc file to begin</p>
+        </div>
+
+        <div class="song-info">
+          <div class="song-title-wrap">
+            <p class="eyebrow">NOW SINGING</p>
+            <h2 id="song-title">No song selected</h2>
+            <p id="song-artist" class="song-artist hidden"></p>
+          </div>
+          <span id="lyrics-badge" class="lyrics-badge">NO LYRICS</span>
+        </div>
+
+        <audio id="audio-player" preload="metadata"></audio>
+        <div class="transport">
+          <div class="timeline">
+            <span id="current-time" class="time-label">0:00</span>
+            <input id="seek-bar" type="range" min="0" max="1000" value="0" aria-label="Seek through song">
+            <span id="duration" class="time-label">0:00</span>
+          </div>
+          <div class="transport-controls">
+            <button id="back-button" class="icon-button transport-side" type="button" aria-label="Back 5 seconds" title="Back 5 seconds">↶<small>5</small></button>
+            <button id="play-button" class="play-button" type="button" aria-label="Play">▶</button>
+            <button id="forward-button" class="icon-button transport-side" type="button" aria-label="Forward 5 seconds" title="Forward 5 seconds">↷<small>5</small></button>
+            <label class="volume-control" title="Volume">
+              <span aria-hidden="true">♪</span>
+              <input id="volume-control" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+            </label>
+          </div>
+        </div>
+
+        <section class="timing-panel" aria-label="Lyric timing adjustment">
+          <div>
+            <p class="eyebrow">LYRIC SYNC</p>
+            <p class="timing-description">Lyrics timing <strong id="offset-value">0.0s</strong></p>
+          </div>
+          <div class="timing-controls">
+            <button id="offset-minus-large" class="button button-quiet" type="button" title="Show lyrics 1 second earlier">−1s</button>
+            <button id="offset-minus-small" class="button button-quiet" type="button" title="Show lyrics 0.1 seconds earlier">−0.1s</button>
+            <button id="offset-plus-small" class="button button-quiet" type="button" title="Show lyrics 0.1 seconds later">+0.1s</button>
+            <button id="offset-plus-large" class="button button-quiet" type="button" title="Show lyrics 1 second later">+1s</button>
+          </div>
+        </section>
+        <p id="player-message" class="player-message" role="status"></p>
+      </section>
+    </main>
+
+    <footer class="footer-note">Your music stays on this device. Use audio and lyric files you have permission to use.</footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
