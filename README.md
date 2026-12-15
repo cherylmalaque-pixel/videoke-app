@@ -5,7 +5,7 @@ A browser-based karaoke player that keeps your songs and lyrics on your device. 
 ## Run and install
 
 1. Serve this folder from a secure origin (HTTPS), or from `localhost` for local testing. For example, on Windows with Python installed, run `py -m http.server 8000` in this folder and open `http://localhost:8000`. For an Android phone, use an HTTPS-hosted copy; `localhost` only works on that same phone.
-2. Open the app once while online and wait for **Sabay sa Liwanag** to appear in the song book; the app shell and demo audio are then cached. On a supported phone browser, use **Add to Home screen** / **Install app** to use it like an app.
+2. Open the app once while online and wait for **Sabay sa Liwanag** to appear in the song book; the app shell and demo audio are then cached. On Android Chrome, open the menu (⋮) and choose **Install app** or **Add to Home screen**.
 3. Use **Add songs** and **Add synced lyrics (.lrc)**. Files with matching names (for example, `My Song.mp3` and `My Song.lrc`) are paired automatically. Add `[ti:Song Title]` and `[ar:Artist Name]` headers in an LRC file to show the title and singer.
 4. Once the app is installed and opened at least once, the player, included demo song, and imported song library work offline.
 

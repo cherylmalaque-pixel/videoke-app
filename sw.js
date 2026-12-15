@@ -1,4 +1,4 @@
-const CACHE_VERSION = "videoke-static-v7";
+const CACHE_VERSION = "videoke-static-v8";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,6 +7,8 @@ const APP_SHELL = [
   "./lrc.js",
   "./manifest.json",
   "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
   "./songs/sabay-sa-liwanag.wav",
   "./songs/sabay-sa-liwanag.lrc",
 ];
